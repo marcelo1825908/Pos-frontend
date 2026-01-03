@@ -183,7 +183,10 @@ const PaymentMethodPage = () => {
         // Handle error state from server
         if (!s || !s.success || s.error || s.errorMessage || s.message) {
           const errorMsg = s?.error || s?.errorMessage || s?.message || 'Cashmatic terminal not configured. Please configure the terminal in settings.';
-          console.error("Cashmatic error:", errorMsg);
+          // Only log if it's not the expected "terminal not configured" error
+          if (!errorMsg.includes('not configured') && !errorMsg.includes('not enabled')) {
+            console.error("Cashmatic error:", errorMsg);
+          }
           setCashmaticPolling(false);
           setCashmaticSessionId(null);
           setProcessing(false);
